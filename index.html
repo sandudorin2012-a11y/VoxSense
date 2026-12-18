@@ -1,0 +1,200 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101426">
+  <title>VoxSense AI | Voice Emotion Recognition</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">V</div>
+        <div>
+          <h2>VoxSense</h2>
+          <span>VOICE INTELLIGENCE</span>
+        </div>
+      </div>
+
+      <div class="side-label">WORKSPACE</div>
+      <nav>
+        <a class="nav-item active" href="#dashboard">◈ Dashboard</a>
+        <a class="nav-item" href="#analysis">◎ Voice Analysis</a>
+        <a class="nav-item" href="#results">▤ Results</a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="privacy-card">
+          <span>🔒 Privacy first</span>
+          <p>Audio is processed locally in your browser and is not uploaded to a server.</p>
+        </div>
+        <p class="version">VOXSENSE · VERSION 1.0</p>
+      </div>
+    </aside>
+
+    <main id="dashboard">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">VOICE INTELLIGENCE PLATFORM</div>
+          <h1>Voice Emotion Analysis</h1>
+          <p class="subtitle">Explore the acoustic characteristics of a voice.</p>
+        </div>
+        <div class="status"><span></span> SYSTEM READY</div>
+      </header>
+
+      <section class="welcome-card">
+        <div class="welcome-content">
+          <span class="tag">VOICE ANALYTICS</span>
+          <h2>Understand the sound<br>behind every voice.</h2>
+          <p>Record or upload an audio clip to explore its vocal energy, pitch variation and possible emotional tone.</p>
+          <a href="#analysis" class="primary-link">Start analysing <span>→</span></a>
+        </div>
+        <div class="sound-art" aria-hidden="true">
+          <div class="sound-circle circle-one"></div>
+          <div class="sound-circle circle-two"></div>
+          <div class="sound-circle circle-three"></div>
+          <div class="wave">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="analysis">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">01 / INPUT</span>
+            <h2>Audio analysis</h2>
+          </div>
+          <span class="small-pill">LOCAL PROCESSING</span>
+        </div>
+
+        <div class="analysis-grid">
+          <div class="panel recording-panel">
+            <div class="panel-title">
+              <div class="panel-icon">🎙</div>
+              <div>
+                <h3>Live recording</h3>
+                <p>Use your microphone to record audio.</p>
+              </div>
+            </div>
+
+            <div class="record-visual" id="recordVisual">
+              <div class="mic-orb">🎤</div>
+              <div class="record-status" id="recordStatus">Ready to record</div>
+              <div class="timer" id="timer">00:00</div>
+            </div>
+
+            <div class="button-row">
+              <button id="recordBtn" class="button primary">● Start recording</button>
+              <button id="stopBtn" class="button secondary" disabled>■ Stop</button>
+            </div>
+            <p class="hint">Allow microphone access when your browser asks.</p>
+          </div>
+
+          <div class="panel upload-panel">
+            <div class="panel-title">
+              <div class="panel-icon">↥</div>
+              <div>
+                <h3>Upload audio</h3>
+                <p>Choose an existing audio recording.</p>
+              </div>
+            </div>
+
+            <label class="upload-zone" for="audioFile">
+              <div class="upload-icon">↑</div>
+              <strong>Drop an audio file here</strong>
+              <span>or click to browse your device</span>
+              <small>WAV, MP3, M4A, OGG (browser support varies)</small>
+            </label>
+            <input type="file" id="audioFile" accept="audio/*" hidden>
+
+            <div class="file-info" id="fileInfo">No audio selected</div>
+          </div>
+        </div>
+
+        <div class="panel audio-panel" id="audioPanel">
+          <div class="panel-title">
+            <div>
+              <h3>Audio preview</h3>
+              <p id="audioName">Your recording will appear here.</p>
+            </div>
+            <span class="small-pill">AUDIO PLAYER</span>
+          </div>
+          <audio id="audioPlayer" controls></audio>
+          <div class="analyse-row">
+            <span id="audioDuration">No audio loaded</span>
+            <button class="button primary" id="analyseBtn" disabled>✦ Analyse voice</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="results">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">02 / INSIGHTS</span>
+            <h2>Analysis results</h2>
+          </div>
+          <span class="small-pill" id="resultStatus">WAITING FOR AUDIO</span>
+        </div>
+
+        <div class="results-grid">
+          <div class="panel main-result">
+            <div class="result-top">
+              <div>
+                <span class="eyebrow">POSSIBLE VOCAL TONE</span>
+                <h3 id="mainEmotion">No analysis yet</h3>
+              </div>
+              <div class="emotion-icon" id="emotionIcon">◎</div>
+            </div>
+            <p id="emotionDescription">Record or upload an audio clip to explore its acoustic characteristics.</p>
+            <div class="disclaimer">This is an experimental acoustic estimate, not a reliable assessment of someone's emotional state.</div>
+          </div>
+
+          <div class="panel metrics-panel">
+            <h3>Voice characteristics</h3>
+            <p class="muted">Measurements from the audio sample.</p>
+
+            <div class="metric">
+              <div><span>Vocal energy</span><strong id="energyValue">—</strong></div>
+              <div class="track"><div id="energyBar"></div></div>
+            </div>
+            <div class="metric">
+              <div><span>Pitch variation</span><strong id="pitchValue">—</strong></div>
+              <div class="track"><div id="pitchBar"></div></div>
+            </div>
+            <div class="metric">
+              <div><span>Vocal steadiness</span><strong id="steadyValue">—</strong></div>
+              <div class="track"><div id="steadyBar"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel scores-panel">
+          <div class="panel-title">
+            <div>
+              <h3>Possible tone indicators</h3>
+              <p>Illustrative scores based on simple acoustic rules, not AI confidence probabilities.</p>
+            </div>
+          </div>
+          <div id="scoreList" class="score-list">
+            <div class="empty-results">Your analysis indicators will appear here.</div>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <span>VOXSENSE AI · EXPERIMENTAL VOICE ANALYTICS</span>
+        <span>Audio stays in your browser.</span>
+      </footer>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
